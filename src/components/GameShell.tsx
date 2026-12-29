@@ -58,7 +58,7 @@ export function GameShell({
               }}
               className="mb-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#D5CFC2] transition-colors hover:text-[#D89B3F] whitespace-nowrap"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Back to Homepage
             </a>
             <h1 className="font-display text-3xl font-semibold tracking-tight text-[#F6F1E7] sm:text-4xl">
@@ -85,12 +85,12 @@ export function GameShell({
           >
             {soundOn ? (
               <>
-                <Volume2 className="h-4 w-4 text-[#D89B3F]" />
+                <Volume2 className="h-4 w-4 text-[#D89B3F]" aria-hidden="true" />
                 Sound On
               </>
             ) : (
               <>
-                <VolumeX className="h-4 w-4 text-[#9CA39E]" />
+                <VolumeX className="h-4 w-4 text-[#9CA39E]" aria-hidden="true" />
                 Sound Off
               </>
             )}

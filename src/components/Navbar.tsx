@@ -87,7 +87,7 @@ export function Navbar({ currentRoute, onNavigate, onPlayRandom }: NavbarProps) 
             onClick={() => setMobileOpen((prev) => !prev)}
             className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[#F6F1E7] md:hidden hover:bg-[#F6F1E7]/10"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
       </div>

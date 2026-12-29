@@ -218,6 +218,7 @@ export function Game2048Page({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       const map: Record<string, Direction> = {
         ArrowUp: 'up',
         ArrowDown: 'down',
@@ -335,7 +336,7 @@ export function Game2048Page({
                 onClick={handleRestart}
                 className="mt-5 inline-flex h-10 items-center gap-2 rounded-md bg-[#C88A2E] px-5 text-xs font-semibold text-[#111A16] hover:bg-[#D89B3F]"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Play Again
               </button>
             </div>
@@ -372,7 +373,7 @@ export function Game2048Page({
               aria-label="Move up"
               className="flex h-12 items-center justify-center rounded-lg border border-[#F6F1E7]/16 bg-[#1C2A2D] text-[#F6F1E7] hover:bg-[#273B3F]"
             >
-              <ArrowUp className="h-5 w-5" />
+              <ArrowUp className="h-5 w-5" aria-hidden="true" />
             </button>
             <div />
             <button
@@ -381,7 +382,7 @@ export function Game2048Page({
               aria-label="Move left"
               className="flex h-12 items-center justify-center rounded-lg border border-[#F6F1E7]/16 bg-[#1C2A2D] text-[#F6F1E7] hover:bg-[#273B3F]"
             >
-              <ArrowLeft className="h-5 w-5" />
+              <ArrowLeft className="h-5 w-5" aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -389,7 +390,7 @@ export function Game2048Page({
               aria-label="Move down"
               className="flex h-12 items-center justify-center rounded-lg border border-[#F6F1E7]/16 bg-[#1C2A2D] text-[#F6F1E7] hover:bg-[#273B3F]"
             >
-              <ArrowDown className="h-5 w-5" />
+              <ArrowDown className="h-5 w-5" aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -397,7 +398,7 @@ export function Game2048Page({
               aria-label="Move right"
               className="flex h-12 items-center justify-center rounded-lg border border-[#F6F1E7]/16 bg-[#1C2A2D] text-[#F6F1E7] hover:bg-[#273B3F]"
             >
-              <ArrowRight className="h-5 w-5" />
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
 
@@ -408,7 +409,7 @@ export function Game2048Page({
               disabled={!prevState}
               className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md border border-[#F6F1E7]/18 text-xs font-semibold text-[#F6F1E7] hover:bg-[#F6F1E7]/10 disabled:opacity-40"
             >
-              <Undo2 className="h-3.5 w-3.5" />
+              <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
               Undo
             </button>
             <button
@@ -416,7 +417,7 @@ export function Game2048Page({
               onClick={handleRestart}
               className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md bg-[#C88A2E] text-xs font-semibold text-[#111A16] hover:bg-[#D89B3F]"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               New Game
             </button>
           </div>

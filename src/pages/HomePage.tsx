@@ -33,7 +33,7 @@ export function HomePage({ stats, onNavigate }: HomePageProps) {
     stats.snakesWins + stats.memoryWins + stats.tictactoeWins + stats.minesweeperWins;
 
   return (
-    <div className="animate-view-enter">
+    <main id="main-content" className="animate-view-enter">
       {/* Hero section with full-bleed parlor table photograph */}
       <section className="relative overflow-hidden border-b border-[#F6F1E7]/10">
         <div className="absolute inset-0 -z-10">
@@ -41,6 +41,9 @@ export function HomePage({ stats, onNavigate }: HomePageProps) {
             <img
               src={HERO_PARLOR_IMAGE}
               alt="Emerald green felt games parlor table with wooden dice and warm brass lamp"
+              width={1600}
+              height={900}
+              fetchPriority="high"
               referrerPolicy="no-referrer"
               onError={() => setHeroError(true)}
               className="h-full w-full object-cover object-center"
@@ -74,7 +77,7 @@ export function HomePage({ stats, onNavigate }: HomePageProps) {
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#C88A2E] px-6 text-sm font-semibold text-[#111A16] transition-colors hover:bg-[#D89B3F] whitespace-nowrap"
               >
                 Play Sudoku
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
               <a
                 href="#collection"
@@ -137,24 +140,23 @@ export function HomePage({ stats, onNavigate }: HomePageProps) {
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {featuredGames.map((game) => (
-            <article
+            <a
               key={game.id}
-              onClick={() => onNavigate(game.id)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onNavigate(game.id);
-                }
+              href={`#/${game.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(game.id);
               }}
-              tabIndex={0}
-              role="button"
-              className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-[#F6F1E7]/12 bg-[#142921] transition-colors hover:border-[#C88A2E]/60"
+              className="group flex flex-col overflow-hidden rounded-xl border border-[#F6F1E7]/12 bg-[#142921] transition-colors hover:border-[#C88A2E]/60"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0E1E18]">
                 {game.image && (
                   <img
                     src={game.image}
                     alt={game.imageAlt ?? game.title}
+                    width={800}
+                    height={500}
+                    loading="lazy"
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
@@ -181,10 +183,10 @@ export function HomePage({ stats, onNavigate }: HomePageProps) {
 
                 <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-[#E7B562]">
                   Open Game Page
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </div>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </section>
@@ -230,24 +232,23 @@ export function HomePage({ stats, onNavigate }: HomePageProps) {
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredGames.map((game) => (
-              <article
+              <a
                 key={game.id}
-                onClick={() => onNavigate(game.id)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onNavigate(game.id);
-                  }
+                href={`#/${game.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(game.id);
                 }}
-                tabIndex={0}
-                role="button"
-                className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-[#F6F1E7]/10 bg-[#13261F] transition-colors hover:border-[#C88A2E]/55"
+                className="group flex flex-col overflow-hidden rounded-xl border border-[#F6F1E7]/10 bg-[#13261F] transition-colors hover:border-[#C88A2E]/55"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0E1C17]">
                   {game.image ? (
                     <img
                       src={game.image}
                       alt={game.imageAlt ?? game.title}
+                      width={640}
+                      height={480}
+                      loading="lazy"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />
@@ -275,14 +276,14 @@ export function HomePage({ stats, onNavigate }: HomePageProps) {
 
                   <div className="mt-5 flex items-center justify-between border-t border-[#F6F1E7]/8 pt-4 text-xs font-semibold text-[#E7B562]">
                     <span>Play Now</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </div>
                 </div>
-              </article>
+              </a>
             ))}
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

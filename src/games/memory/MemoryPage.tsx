@@ -195,7 +195,7 @@ export function MemoryPage({
                     type="button"
                     onClick={() => handleCardClick(idx)}
                     aria-label={isFlipped ? `${emblem.label} card` : 'Face-down card'}
-                    className="card-perspective aspect-[3/4] w-full focus-visible:outline-none"
+                    className="card-perspective aspect-[3/4] w-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D89B3F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#12261E]"
                   >
                     <div
                       className={`card-inner relative h-full w-full ${
@@ -233,6 +233,7 @@ export function MemoryPage({
                           className="h-7 w-7 sm:h-9 sm:w-9"
                           style={{ color: emblem.color }}
                           strokeWidth={1.75}
+                          aria-hidden="true"
                         />
                         <span className="mt-2 text-[11px] font-medium text-[#3C372F]">
                           {emblem.label}
@@ -246,7 +247,10 @@ export function MemoryPage({
           </div>
 
           {won && (
-            <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-xl border border-[#C88A2E]/60 bg-[#173026] p-5 sm:flex-row sm:items-center">
+            <div
+              aria-live="polite"
+              className="mt-5 flex flex-col items-start justify-between gap-4 rounded-xl border border-[#C88A2E]/60 bg-[#173026] p-5 sm:flex-row sm:items-center"
+            >
               <div>
                 <h2 className="font-display text-2xl font-semibold text-[#E7B562]">
                   All Pairs Matched!
@@ -260,7 +264,7 @@ export function MemoryPage({
                 onClick={() => resetDeck(deckKey)}
                 className="inline-flex h-10 items-center gap-2 rounded-md bg-[#C88A2E] px-5 text-xs font-semibold text-[#111A16] hover:bg-[#D89B3F] whitespace-nowrap"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Play Again
               </button>
             </div>
@@ -328,7 +332,7 @@ export function MemoryPage({
             onClick={() => resetDeck(deckKey)}
             className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#C88A2E] text-xs font-semibold text-[#111A16] hover:bg-[#D89B3F]"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Shuffle New Deck
           </button>
         </aside>

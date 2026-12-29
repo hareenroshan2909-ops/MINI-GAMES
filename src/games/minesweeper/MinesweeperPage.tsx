@@ -260,7 +260,7 @@ export function MinesweeperPage({
                           className={`${baseClass} bg-[#B43C35] text-[#F6F1E7]`}
                           aria-label="Mine"
                         >
-                          <Bomb className="h-4 w-4" />
+                          <Bomb className="h-4 w-4" aria-hidden="true" />
                         </div>
                       );
                     }
@@ -290,7 +290,7 @@ export function MinesweeperPage({
                       className={`${baseClass} border border-[#5B6E66] bg-[#364943] hover:bg-[#415750]`}
                     >
                       {cell.flagged && (
-                        <Flag className="h-3.5 w-3.5 fill-[#C84A42] text-[#C84A42]" />
+                        <Flag className="h-3.5 w-3.5 fill-[#C84A42] text-[#C84A42]" aria-hidden="true" />
                       )}
                     </button>
                   );
@@ -301,6 +301,7 @@ export function MinesweeperPage({
 
           {status !== 'playing' && (
             <div
+              aria-live="polite"
               className={`mt-5 flex flex-col items-start justify-between gap-4 rounded-xl border p-5 sm:flex-row sm:items-center ${
                 status === 'won'
                   ? 'border-[#C88A2E]/60 bg-[#173026]'
@@ -322,7 +323,7 @@ export function MinesweeperPage({
                 onClick={() => resetGame(levelId)}
                 className="inline-flex h-10 items-center gap-2 rounded-md bg-[#C88A2E] px-5 text-xs font-semibold text-[#111A16] hover:bg-[#D89B3F] whitespace-nowrap"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Play Again
               </button>
             </div>
@@ -381,7 +382,7 @@ export function MinesweeperPage({
                 : 'border-[#F6F1E7]/18 bg-[#1B2F29] text-[#F6F1E7] hover:bg-[#243E36]'
             }`}
           >
-            <Flag className="h-3.5 w-3.5" />
+            <Flag className="h-3.5 w-3.5" aria-hidden="true" />
             Flag Mode: {flagMode ? 'On' : 'Off'}
           </button>
 
@@ -394,7 +395,7 @@ export function MinesweeperPage({
             onClick={() => resetGame(levelId)}
             className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#C88A2E] text-xs font-semibold text-[#111A16] hover:bg-[#D89B3F]"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             New Board
           </button>
         </aside>

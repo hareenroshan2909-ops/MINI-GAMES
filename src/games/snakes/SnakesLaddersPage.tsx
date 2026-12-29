@@ -505,9 +505,7 @@ export function SnakesLaddersPage({
                   <g
                     key={p.short}
                     transform={`translate(${center.x + offsetX}, ${center.y + offsetY})`}
-                    style={{
-                      transition: 'transform 160ms cubic-bezier(0.16, 1, 0.3, 1)',
-                    }}
+                    className="pawn-token"
                   >
                     <circle cx="0" cy="6" r="22" fill="#0E1814" opacity="0.35" />
                     <circle
@@ -588,7 +586,7 @@ export function SnakesLaddersPage({
                   onClick={() => resetGame(mode)}
                   className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#C88A2E] px-5 text-sm font-semibold text-[#111A16] hover:bg-[#D89B3F] whitespace-nowrap"
                 >
-                  <RotateCcw className="h-4 w-4" />
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
                   Play Again
                 </button>
               ) : (
@@ -599,7 +597,7 @@ export function SnakesLaddersPage({
                   className="inline-flex h-11 items-center justify-center rounded-md bg-[#C88A2E] px-6 text-sm font-semibold text-[#111A16] transition-colors hover:bg-[#D89B3F] disabled:opacity-45 whitespace-nowrap"
                 >
                   {rolling
-                    ? 'Rolling...'
+                    ? 'Rolling…'
                     : isCpuTurn
                     ? 'Computer Turn'
                     : 'Roll Die'}
@@ -643,7 +641,7 @@ export function SnakesLaddersPage({
                 Wins: {stats.snakesWins} / {stats.snakesPlayed}
               </span>
             </div>
-            <ul className="space-y-1.5 text-xs leading-relaxed text-[#D0CBBF]">
+            <ul aria-live="polite" className="space-y-1.5 text-xs leading-relaxed text-[#D0CBBF]">
               {log.map((entry, i) => (
                 <li
                   key={`${i}-${entry}`}
@@ -661,7 +659,7 @@ export function SnakesLaddersPage({
             onClick={() => resetGame(mode)}
             className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-[#F6F1E7]/18 text-xs font-semibold text-[#F6F1E7] hover:bg-[#F6F1E7]/10"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Restart Board
           </button>
         </aside>

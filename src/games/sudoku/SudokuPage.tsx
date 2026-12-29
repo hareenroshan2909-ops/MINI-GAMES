@@ -388,7 +388,7 @@ export function SudokuPage({
                 onClick={() => setPaused(false)}
                 className="mt-4 inline-flex h-11 items-center gap-2 rounded-md bg-[#C88A2E] px-5 text-sm font-semibold text-[#111A16] hover:bg-[#D89B3F]"
               >
-                <Play className="h-4 w-4" />
+                <Play className="h-4 w-4" aria-hidden="true" />
                 Resume Puzzle
               </button>
             </div>
@@ -412,7 +412,7 @@ export function SudokuPage({
                 onClick={() => startNewGame(difficulty)}
                 className="mt-4 inline-flex h-10 items-center gap-2 rounded-md bg-[#C88A2E] px-5 text-xs font-semibold text-[#111A16] hover:bg-[#D89B3F]"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Play Again
               </button>
             </div>
@@ -475,7 +475,7 @@ export function SudokuPage({
                   : 'border-[#F6F1E7]/16 bg-[#1A2F27] text-[#F6F1E7] hover:bg-[#223C32]'
               }`}
             >
-              <Pencil className="h-3.5 w-3.5" />
+              <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
               Notes: {notesMode ? 'On' : 'Off'}
             </button>
             <button
@@ -484,7 +484,7 @@ export function SudokuPage({
               disabled={history.length === 0 || paused || solved}
               className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-[#F6F1E7]/16 bg-[#1A2F27] text-xs font-semibold text-[#F6F1E7] transition-colors hover:bg-[#223C32] disabled:opacity-40"
             >
-              <Undo2 className="h-3.5 w-3.5" />
+              <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
               Undo
             </button>
             <button
@@ -493,7 +493,7 @@ export function SudokuPage({
               disabled={paused || solved}
               className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-[#F6F1E7]/16 bg-[#1A2F27] text-xs font-semibold text-[#F6F1E7] transition-colors hover:bg-[#223C32] disabled:opacity-40"
             >
-              <Eraser className="h-3.5 w-3.5" />
+              <Eraser className="h-3.5 w-3.5" aria-hidden="true" />
               Erase
             </button>
             <button
@@ -502,7 +502,7 @@ export function SudokuPage({
               disabled={paused || solved}
               className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-[#F6F1E7]/16 bg-[#1A2F27] text-xs font-semibold text-[#E7B562] transition-colors hover:bg-[#223C32] disabled:opacity-40"
             >
-              <Lightbulb className="h-3.5 w-3.5" />
+              <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
               Hint
             </button>
           </div>
@@ -546,7 +546,7 @@ export function SudokuPage({
               disabled={solved}
               className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md border border-[#F6F1E7]/20 text-xs font-semibold text-[#F6F1E7] hover:bg-[#F6F1E7]/10 disabled:opacity-40"
             >
-              {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+              {paused ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <Pause className="h-3.5 w-3.5" aria-hidden="true" />}
               {paused ? 'Resume' : 'Pause'}
             </button>
             <button
@@ -554,7 +554,7 @@ export function SudokuPage({
               onClick={() => startNewGame(difficulty)}
               className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md bg-[#C88A2E] text-xs font-semibold text-[#111A16] hover:bg-[#D89B3F]"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               New Puzzle
             </button>
           </div>

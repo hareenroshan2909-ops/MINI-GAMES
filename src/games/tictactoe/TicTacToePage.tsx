@@ -121,38 +121,36 @@ export function TicTacToePage({
 
   const applyMove = useCallback(
     (idx: number, mark: 'X' | 'O') => {
-      setBoard((prev) => {
-        if (prev[idx] || finished) return prev;
-        const next = [...prev];
-        next[idx] = mark;
+      if (board[idx] || finished) return;
+      const next = [...board];
+      next[idx] = mark;
+      setBoard(next);
 
-        const { winner, line } = evaluateWinner(next);
-        if (winner) {
-          setFinished({ winner, draw: false, line });
-          setSessionScore((s) => ({
-            ...s,
-            x: winner === 'X' ? s.x + 1 : s.x,
-            o: winner === 'O' ? s.o + 1 : s.o,
-          }));
-          if (mode !== 'local') {
-            onRecordResult(winner === 'X' ? 'win' : 'loss');
-          }
-          sfx.win();
-        } else if (next.every(Boolean)) {
-          setFinished({ winner: null, draw: true, line: null });
-          setSessionScore((s) => ({ ...s, draws: s.draws + 1 }));
-          if (mode !== 'local') {
-            onRecordResult('draw');
-          }
-          sfx.match();
-        } else {
-          setXTurn(mark === 'O');
-          sfx.place();
+      const { winner, line } = evaluateWinner(next);
+      if (winner) {
+        setFinished({ winner, draw: false, line });
+        setSessionScore((s) => ({
+          ...s,
+          x: winner === 'X' ? s.x + 1 : s.x,
+          o: winner === 'O' ? s.o + 1 : s.o,
+        }));
+        if (mode !== 'local') {
+          onRecordResult(winner === 'X' ? 'win' : 'loss');
         }
-        return next;
-      });
+        sfx.win();
+      } else if (next.every(Boolean)) {
+        setFinished({ winner: null, draw: true, line: null });
+        setSessionScore((s) => ({ ...s, draws: s.draws + 1 }));
+        if (mode !== 'local') {
+          onRecordResult('draw');
+        }
+        sfx.match();
+      } else {
+        setXTurn(mark === 'O');
+        sfx.place();
+      }
     },
-    [finished, mode, onRecordResult]
+    [board, finished, mode, onRecordResult]
   );
 
   // Computer move
@@ -184,7 +182,7 @@ export function TicTacToePage({
     ? `Player ${xTurn ? 'X' : 'O'} to move.`
     : xTurn
     ? 'Your turn (X).'
-    : 'Computer is thinking...';
+    : 'Computer is thinking…';
 
   return (
     <GameShell
@@ -316,7 +314,7 @@ export function TicTacToePage({
             onClick={() => resetRound(mode)}
             className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#C88A2E] text-xs font-semibold text-[#111A16] hover:bg-[#D89B3F]"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             {finished ? 'Play Again' : 'Restart Round'}
           </button>
         </aside>
