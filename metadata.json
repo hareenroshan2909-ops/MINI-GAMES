@@ -1,0 +1,6 @@
+{
+  "name": "Parlor — Classic Tabletop & Mini Games",
+  "description": "A refined collection of classic browser games including Sudoku, Snakes & Ladders, Memory Match, 2048, Minesweeper, and Tic-Tac-Toe, each with its own dedicated page and atmospheric tabletop background.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
